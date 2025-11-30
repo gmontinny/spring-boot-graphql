@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: graphql
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/mdb
+    username: gmontinny
+    password: Gmontinny2025
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # Hibernate 7 (Spring Boot 4) remove os dialetos específicos por versão do MySQL.
+        # Use "MySQLDialect" genérico ou deixe o Hibernate autodetectar pelo JDBC.
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    show-sql: true
+
+  sql:
+    init:
+      mode: always
+      platform: mysql
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+graphql:
+  graphiql:
+    enabled: true
+
+openweather:
+  apiKey: ${OPENWEATHER_API_KEY}
+  baseUrl: https://api.openweathermap.org
+  units: metric
+  lang: pt_br
+  # Timeouts (ms) e cache TTL (s) para o WeatherService
+  connectTimeoutMs: 2000
+  readTimeoutMs: 5000
+  cacheTtlSeconds: 60
+
+
+server:
+  port: 8081
